@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import aboutMe from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-4.jpg";
+
+const socialLinks = [
+  {
+    path: "https://www.instagram.com/brookehamptonfitness/",
+    label: "Instagram"
+  },
+  {
+    path: "https://www.linkedin.com/in/brooke-hampton-224a9a66",
+    label: "LinkedIn"
+  }
+];
+---
+
+<section id="about" class="bg-neutral py-3xl">
+  <div class="content-container grid grid-cols-1 md:grid-cols-2 gap-2xl">
+    <div class="left space-y-xl my-auto">
+      <div class="space-y-xs">
+        <h2>as a former division i athlete</h2>
+        <p>
+          playing basketball at a very high level was my dream. I dedicated my
+          life to my physical and mental aspects of training, earning a national
+          ranking, state titles, and eventually being recruited as a point guard
+          at the highest D1 level. After 4 years of living out my dream, I
+          graduated with a degree in Business and an invitation to play
+          basketball professionally. I found my real passion was motivating,
+          training, and leading others to reach their full potential and goals
+          both in and out of the gym. I am passionate about educating my clients
+          by instructing proper technique, showing different ways to help build
+          strength, and teaching how to achieve sustainable results for the long
+          term.
+        </p>
+      </div>
+      <div class="space-y-sm">
+        <h3>socials</h3>
+        <div class="flex flex-row gap-sm">
+          {socialLinks.map((link) => (
+            <div class="bg-brand text-light px-sm py-3xs font-display hover:bg-brand-accent-green hover:text-brand transition-colors duration-500">
+              <a
+                href={link.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-semibold"
+              >
+                {link.label}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <Image
+        src={aboutMe}
+        alt="lose weight with brooke hampton online fitness trainer"
+        loading="lazy"
+        class="w-full h-full object-cover"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import bhfLogo from "@/assets/bhf-logo-clipped.png";
+const menuLinks = [
+  { path: "/#about", label: "About" },
+  { path: "/#testimonials", label: "Testimonials" },
+  { path: "/#programs", label: "Programs" },
+  { path: "/#contact", label: "Contact" }
+];
+
+const socialLinks = [
+  { path: "", label: "Instagram" },
+  { path: "", label: "Youtube" },
+  { path: "", label: "LinkedIn" }
+];
+---
+
+<header class="w-full p-sm fixed z-50 pointer-events-none">
+  <nav class="w-full flex flex-row justify-between items-start pointer-events-none">
+    <div>
+      <a href="/#top" aria-label="Back to top">
+        <Image
+          src={bhfLogo}
+          alt="brooke hampton fitness logo"
+          loading="eager"
+          class="w-8 md:w-12 h-auto pointer-events-auto"
+        />
+      </a>
+    </div>
+    <div class="flex flex-col gap-xs pointer-events-auto">
+      {menuLinks.map((link) => (
+        <div>
+          <a
+            href={link.path}
+            class="text-[12px] font-semibold bg-neutral text-brand uppercase p-3xs"
+          >
+            {link.label}
+          </a>
+        </div>
+      ))}
+    </div>
+  </nav>
+</header>

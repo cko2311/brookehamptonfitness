@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import bestShape from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-1.jpg";
+import loseWeight from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-2.jpg";
+import maintainFlex from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-3.jpg";
+---
+
+<section id="started" class="w-full">
+  <div class="top flex flex-col md:flex-row bg-dark">
+    <div class="w-full md:w-1/2 py-3xl md:py-0 px-2xl my-auto space-y-xs">
+      <h2 class="text-light text-center md:text-left">
+        get into your best shape
+      </h2>
+      <p class="text-light text-center md:text-left">
+        Tired of putting in long hours working out, feeling like you’ve hit an
+        exercise plateau and getting no results?
+      </p>
+    </div>
+    <div class="w-full md:w-1/2 flex-1">
+      <Image
+        src={bestShape}
+        alt="get into your best shape with brooke hampton online fitness trainer"
+        loading="lazy"
+        class="w-full h-full aspect-square object-cover object-[50%_30%]"
+      />
+    </div>
+  </div>
+  <div class="middle flex md:flex-row bg-light flex-col-reverse">
+    <div class="w-full md:w-1/2 flex-1">
+      <Image
+        src={loseWeight}
+        alt="lose weight with brooke hampton online fitness trainer"
+        loading="lazy"
+        class="w-full h-full aspect-square object-cover object-[50%_70%]"
+      />
+    </div>
+    <div class="w-full md:w-1/2 py-3xl md:py-0 px-2xl my-auto space-y-xs bg-light">
+      <h2 class="text-dark text-center md:text-left">
+        lose weight, get stronger
+      </h2>
+      <p class="text-dark text-center md:text-left">
+        Committed to teaching you how fitness and nutrition goals can be met the
+        realistic way
+      </p>
+    </div>
+  </div>
+  <div class="bottom flex flex-col md:flex-row bg-dark">
+    <div class="w-full md:w-1/2 py-3xl md:py-0 px-2xl my-auto space-y-xs">
+      <h2 class="text-light text-center md:text-left">
+        maintaining flexibility with again
+      </h2>
+      <p class="text-light text-center md:text-left">
+        Helping you fit stretching & mobility exercises into your daily routine
+        in order to feel your best.
+      </p>
+    </div>
+    <div class="w-full md:w-1/2 flex-1">
+      <Image
+        src={maintainFlex}
+        alt="maintain your flexibility with brooke hampton online fitness trainer"
+        loading="lazy"
+        class="w-full h-full aspect-square object-cover object-[50%_10%]"
+      />
+    </div>
+  </div>
+</section>

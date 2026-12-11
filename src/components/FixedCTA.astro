@@ -1,0 +1,69 @@
+---
+interface Props {
+  text: string;
+  url: string;
+}
+
+const { text, url } = Astro.props;
+---
+
+<a
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  id="cta-button"
+  class="bg-brand text-light focus:ring-light focus:ring-offset-brand fixed right-6 bottom-6 z-50 flex w-fit cursor-pointer items-center gap-2 px-sm py-2xs uppercase outline-none focus:ring-2 focus:ring-offset-2 text-md font-display hover:bg-brand-accent-green hover:text-brand transition-colors duration-500"
+>
+  {text}
+</a>
+
+<script>
+  // Ensure GSAP and ScrollTrigger are installed: npm install gsap
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  // 1. Register the plugin
+  if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  // 2. Get the DOM element
+  const ctaButton = document.getElementById("cta-button");
+
+  if (ctaButton) {
+    // 3. Set Initial State
+    // Set the button to be initially invisible and positioned 100px down (off-screen)
+    gsap.set(ctaButton, { autoAlpha: 0, y: 100 });
+
+    // 4. Create the ScrollTrigger
+    ScrollTrigger.create({
+      // Trigger starts when the top of the viewport scrolls past the 100-pixel mark
+      start: "100px top",
+
+      // Keep the button visible until the user scrolls back past the trigger point
+      end: "bottom top",
+
+      // Animation when scrolling down (entering the 100px zone)
+      onEnter: () => {
+        // Animate the button into view
+        gsap.to(ctaButton, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+      },
+
+      // Animation when scrolling back up (leaving the 100px zone)
+      onLeaveBack: () => {
+        // Animate the button out of view
+        gsap.to(ctaButton, {
+          autoAlpha: 0,
+          y: 100,
+          duration: 0.5,
+          ease: "power2.in"
+        });
+      }
+    });
+  }
+</script>

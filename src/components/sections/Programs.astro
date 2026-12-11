@@ -1,0 +1,23 @@
+---
+import ProgramCard from "@/components/ProgramCard.astro";
+import { programs } from "@/constants/programs";
+---
+
+<section id="programs" class="bg-dark py-3xl">
+  <div class="content-container space-y-2xl">
+    <div>
+      <h2 class="text-center text-light">featured programs</h2>
+    </div>
+    <div class="grid grid-cols-1 gap-lg md:grid-cols-3 text-sm">
+      {programs.map((program) => (
+        <ProgramCard
+          title={program.title}
+          image={program.image}
+          imageAlt={program.imageAlt}
+          icon={program.icon}
+          items={program.items}
+        />
+      ))}
+    </div>
+  </div>
+</section>

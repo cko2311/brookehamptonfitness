@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import boundaries1 from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-5.jpg";
+import boundaries2 from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-6.jpg";
+import boundaries3 from "@/assets/photos/main/brooke-hampton-fitness-online-trainer-7.jpg";
+---
+
+<section id="boundaries" class="py-3xl">
+  <div class="content-container space-y-2xl">
+    <div>
+      <h2 class="text-center">push your boundaries</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+      <div>
+        <Image
+          src={boundaries1}
+          alt="push your boundaries pullups brooke hampton online fitness trainer"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div>
+        <Image
+          src={boundaries2}
+          alt="push your boundaries running brooke hampton online fitness trainer"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div>
+        <Image
+          src={boundaries3}
+          alt="push your boundaries cables brooke hampton online fitness trainer"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<script>
+  import Lenis from "lenis";
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenisInstance = null;
+
+  function initLenis() {
+    // If a Lenis instance already exists from a previous page view, destroy it first
+    if (lenisInstance) {
+      lenisInstance.destroy();
+      lenisInstance = null;
+    }
+
+    console.log("⚡ Initializing Lenis...");
+
+    const lenis = new Lenis({
+      lerp: 0.05,
+      smoothWheel: true,
+      anchors: true
+    });
+
+    lenisInstance = lenis;
+
+    // Expose lenis instance globally
+    (window as any).lenis = lenis;
+
+    // Connect Lenis scroll updates to GSAP ScrollTrigger
+    lenis.on("scroll", ScrollTrigger.update);
+
+    // Sync Lenis frame updates directly with GSAP's main animation ticker
+    const updateTicker = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(updateTicker);
+
+    // Disable GSAP lag smoothing
+    gsap.ticker.lagSmoothing(0);
+
+    // --- ANCHOR LINK INTERCEPTION ---
+    const handleAnchorClick = (e) => {
+      const target = e.target as HTMLElement;
+      const anchor = target.closest('a[href^="#"]');
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href");
+      if (!href) return;
+
+      if (href === "#" || href === "#top") {
+        e.preventDefault();
+        lenis.scrollTo(0, { immediate: true });
+        return;
+      }
+
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
+        e.preventDefault();
+        lenis.scrollTo(targetEl, {
+          offset: -80,
+          duration: 1.2
+        });
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+    // --------------------------------
+
+    console.log("✅ Lenis and GSAP ticker are active!", lenis);
+  }
+
+  // Listen to Astro's page load event for initial load and all client-side navigations
+  document.addEventListener("DOMContentLoaded", () => {
+    initLenis();
+  });
+
+  // Force Lenis to jump straight to the top immediately when the page swaps
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.lenis) {
+      window.lenis.scrollTo(0, { immediate: true });
+    }
+  });
+</script>

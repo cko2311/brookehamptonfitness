@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  /* Your exact variables are safely declared here */
+  --space-fluid-3xs: clamp(0.25rem, 0.23rem + 0.1vw, 0.313rem);
+  --space-fluid-2xs: clamp(0.5rem, 0.46rem + 0.19vw, 0.625rem);
+  --space-fluid-xs: clamp(0.75rem, 0.69rem + 0.29vw, 0.938rem);
+  --space-fluid-sm: clamp(1rem, 0.93rem + 0.38vw, 1.25rem);
+  --space-fluid-md: clamp(1.5rem, 1.35rem + 0.76vw, 2rem);
+  --space-fluid-lg: clamp(2rem, 1.7rem + 1.52vw, 3rem);
+  --space-fluid-xl: clamp(3rem, 2.56rem + 2.29vw, 4.5rem);
+  --space-fluid-2xl: clamp(4rem, 3.41rem + 3.05vw, 6rem);
+  --space-fluid-3xl: clamp(6rem, 5.11rem + 4.57vw, 9rem);
+  --space-fluid-4xl: clamp(8rem, 6.81rem + 6.1vw, 12rem);
+  --space-fluid-5xl: clamp(12rem, 10.22rem + 9.14vw, 18rem);
+}
+
+@theme {
+  /* 1. Colors (These work perfectly because they use the --color-* prefix!) */
+  --color-brand: oklch(0.4803 0.1048 237.16);
+  --color-brand-accent-green: oklch(0.826346 0.21517 152.4717);
+  --color-light: oklch(0.9909 0.0082 91.48);
+  --color-dark: oklch(0.252 0 0);
+  --color-neutral: oklch(0.964 0.0029 264.54);
+  --color-neutral-accent: oklch(0.9702 0 0);
+  --color-copy: oklch(0.4091 0 0);
+  --color-accent-copy: oklch(0.4495 0 0);
+
+  /* 2. Fonts */
+  --font-display: var(--font-anton), sans-serif;
+  --font-sans: var(--font-pjs), sans-serif;
+
+  /* 3. Fluid Text (Changed from --text-fluid-* to --font-size-*) */
+  /* This automatically gives you: text-sm, text-base, text-md, etc. */
+  --text-fluid-sm: clamp(0.875rem, 0.846rem + 0.11vw, 0.938rem);
+  --text-fluid-base: clamp(1rem, 0.943rem + 0.23vw, 1.125rem);
+  --text-fluid-md: clamp(1.125rem, 1.011rem + 0.45vw, 1.375rem);
+  --text-fluid-lg: clamp(1.25rem, 1.08rem + 0.68vw, 1.625rem);
+  --text-fluid-xl: clamp(1.5rem, 1.273rem + 0.91vw, 2rem);
+  --text-fluid-2xl: clamp(1.875rem, 1.477rem + 1.59vw, 2.75rem);
+  --text-fluid-3xl: clamp(2.35rem, 1.714rem + 2.55vw, 3.75rem);
+  --text-fluid-4xl: clamp(2.95rem, 2.086rem + 3.45vw, 4.85rem);
+  --text-fluid-5xl: clamp(3.75rem, 2.614rem + 4.55vw, 6.25rem);
+  --text-fluid-6xl: clamp(4.75rem, 3.32rem + 5.9vw, 8.25rem);
+  --text-fluid-7xl: clamp(6rem, 4.15rem + 8.25vw, 11rem);
+  --text-fluid-8xl: clamp(7.5rem, 5.12rem + 11.2vw, 14.75rem);
+
+  /* 4. Fluid Spacing (Declared directly into Tailwind's --spacing-* framework) */
+  /* This automatically gives you: p-md, m-xs, gap-3xs, w-4xl, h-lg, etc. */
+  --spacing-3xs: var(--space-fluid-3xs);
+  --spacing-2xs: var(--space-fluid-2xs);
+  --spacing-xs: var(--space-fluid-xs);
+  --spacing-sm: var(--space-fluid-sm);
+  --spacing-md: var(--space-fluid-md);
+  --spacing-lg: var(--space-fluid-lg);
+  --spacing-xl: var(--space-fluid-xl);
+  --spacing-2xl: var(--space-fluid-2xl);
+  --spacing-3xl: var(--space-fluid-3xl);
+  --spacing-4xl: var(--space-fluid-4xl);
+  --spacing-5xl: var(--space-fluid-5xl);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+    background-color: var(--color-light);
+    color: var(--color-accent-copy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  main {
+    /* This pushes the footer down by taking up all remaining space */
+    flex: 1;
+  }
+
+  section {
+    @apply relative;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply leading-none tracking-[-0.03em] text-dark font-display uppercase;
+  }
+
+  h1 {
+    @apply text-fluid-4xl;
+  }
+
+  h2 {
+    @apply text-fluid-2xl;
+  }
+  h3 {
+    @apply text-fluid-xl;
+  }
+
+  p {
+    @apply font-sans tracking-[0.01em] leading-relaxed text-fluid-base;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  .lenis.lenis-autoToggle {
+    transition-property: overflow;
+    transition-duration: 1ms;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@layer utilities {
+  .content-container {
+    @apply w-[90%] mx-auto;
+  }
+  .u-container-narrow {
+    @apply w-[90%] md:w-[80%] mx-auto;
+  }
+
+  .grid-12 {
+    @apply grid grid-cols-1 md:grid-cols-12;
+  }
+
+  .privacy-inner {
+    @apply flex flex-col gap-sm;
+  }
+}
