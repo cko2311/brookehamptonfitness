@@ -23,9 +23,9 @@ export const programs = [
     imageAlt: "nutrition program healthy food",
     icon: checkIconSvg,
     items: [
-      "Customized plan based on individual needs and goalsemos and written descriptions are delivered per each exercise.",
-      "Includes daily meals, and snacks with healthy recipes, and a grocery list.",
-      "Realistic and sustainable nutrition style that can be easily learned and applied to your everyday routine."
+      "Customized plan based on individual needs and goals",
+      "Includes daily meals, and snacks with healthy recipes, and a grocery list",
+      "Realistic and sustainable nutrition style that can be easily learned and applied to your everyday routine"
     ]
   },
   {
@@ -34,9 +34,9 @@ export const programs = [
     imageAlt: "16 Week program",
     icon: checkIconSvg,
     items: [
-      "Customized plan based on individual needs and goals.",
-      "Weekly training schedule, nutrition plan, mobility content, and mindset discussions through my customized App.",
-      "1-on-1 coaching for education, motivation, & accountability."
+      "Customized plan based on individual needs and goals",
+      "Weekly training schedule, nutrition plan, mobility content, and mindset discussions through my customized App",
+      "1-on-1 coaching for education, motivation, & accountability"
     ]
   }
 ];
