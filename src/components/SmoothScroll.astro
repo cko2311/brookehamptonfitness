@@ -14,8 +14,6 @@
       lenisInstance = null;
     }
 
-    console.log("⚡ Initializing Lenis...");
-
     const lenis = new Lenis({
       lerp: 0.05,
       smoothWheel: true,
@@ -66,8 +64,6 @@
 
     document.addEventListener("click", handleAnchorClick);
     // --------------------------------
-
-    console.log("✅ Lenis and GSAP ticker are active!", lenis);
   }
 
   // Listen to Astro's page load event for initial load and all client-side navigations
