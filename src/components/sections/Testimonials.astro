@@ -7,13 +7,13 @@ import TestimonialCard from "@/components/TestimonialCard.astro";
   <div class="content-container space-y-lg">
     <div class="space-y-xs">
       <h2 class="text-center text-dark">client testimonials</h2>
-      <p class="w-[60ch] text-balance mx-auto text-center">
+      <p class="mx-auto w-[60ch] text-center text-balance">
         Don’t just take my word for it, hear from clients who committed to the
         process, pushed past their limits, and transformed their strength,
         habits, and confidence.
       </p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+    <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
       {testimonials.map((item, index) => (
         <TestimonialCard
           id={index + 1}

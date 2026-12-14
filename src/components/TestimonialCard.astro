@@ -34,13 +34,13 @@ const drawerTitleId = `${popoverId}-title`;
 
   <div class="flex flex-1 flex-col justify-between gap-md p-6">
     <div>
-      <h3 class="font-display uppercase text-dark">{title}</h3>
+      <h3 class="font-display text-dark uppercase">{title}</h3>
     </div>
 
     <button
       type="button"
       popovertarget={popoverId}
-      class="w-fit cursor-pointer bg-brand px-sm py-2xs font-display text-md uppercase text-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-green hover:bg-brand-accent-green hover:text-brand transition-colors duration-500"
+      class="text-md w-fit cursor-pointer bg-brand px-sm py-2xs font-display text-light uppercase transition-colors duration-500 hover:bg-brand-accent-green hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-green"
     >
       View Testimonial<span class="sr-only"> from {title}</span>
     </button>
@@ -64,7 +64,7 @@ const drawerTitleId = `${popoverId}-title`;
       <div>
         <h4
           id={drawerTitleId}
-          class="font-display uppercase text-light text-fluid-lg"
+          class="font-display text-fluid-lg text-light uppercase"
         >
           {title}
         </h4>
@@ -75,7 +75,7 @@ const drawerTitleId = `${popoverId}-title`;
         popovertarget={popoverId}
         popovertargetaction="hide"
         aria-label={`Close ${title}'s testimonial`}
-        class="ml-auto flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center bg-brand text-light transition-colors hover:bg-brand-accent-green hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-green duration-500"
+        class="ml-auto flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center bg-brand text-light transition-colors duration-500 hover:bg-brand-accent-green hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-green"
       >
         <span aria-hidden="true">✕</span>
       </button>

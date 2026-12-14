@@ -15,8 +15,8 @@ const socialLinks = [
 ---
 
 <section id="about" class="bg-neutral py-3xl">
-  <div class="content-container grid grid-cols-1 md:grid-cols-2 gap-2xl">
-    <div class="left space-y-xl my-auto">
+  <div class="content-container grid grid-cols-1 gap-2xl md:grid-cols-2">
+    <div class="left my-auto space-y-xl">
       <div class="space-y-xs">
         <h2>as a former division i athlete</h2>
         <p>
@@ -37,7 +37,7 @@ const socialLinks = [
         <h3>socials</h3>
         <div class="flex flex-row gap-sm">
           {socialLinks.map((link) => (
-            <div class="bg-brand text-light px-sm py-3xs font-display hover:bg-brand-accent-green hover:text-brand transition-colors duration-500">
+            <div class="bg-brand px-sm py-3xs font-display text-light transition-colors duration-500 hover:bg-brand-accent-green hover:text-brand">
               <a
                 href={link.path}
                 target="_blank"
@@ -57,7 +57,7 @@ const socialLinks = [
         src={aboutMe}
         alt="lose weight with brooke hampton online fitness trainer"
         loading="lazy"
-        class="w-full h-full object-cover"
+        class="h-full w-full object-cover"
       />
     </div>
   </div>

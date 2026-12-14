@@ -12,13 +12,13 @@ const socialLinks = [
 ---
 
 <section id="contact" class="py-3xl">
-  <div class="content-container space-y-lg flex flex-col justify-center items-center">
+  <div class="content-container flex flex-col items-center justify-center space-y-lg">
     <div class="space-y-lg">
       <div class="space-y-sm">
         <h2 class="text-center">get in touch</h2>
         <a
           href="mailto:thedefinitefit@gmail.com"
-          class="text-fluid-2xl text-brand pb-0.5 after:bg-brand relative inline-block w-fit transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-[calc(100%-1px)] after:origin-right after:scale-x-0 after:transition-transform after:duration-400 after:ease-in after:content-[''] hover:after:origin-left hover:after:scale-x-100"
+          class="relative inline-block w-fit pb-0.5 text-fluid-2xl text-brand transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-[calc(100%-1px)] after:origin-right after:scale-x-0 after:bg-brand after:transition-transform after:duration-400 after:ease-in after:content-[''] hover:after:origin-left hover:after:scale-x-100"
         >
           thedefinitefit@gmail.com
         </a>
@@ -29,9 +29,9 @@ const socialLinks = [
           <h3 class="text-center">Socials</h3>
         </div>
 
-        <div class="flex flex-row justify-center items-center gap-sm">
+        <div class="flex flex-row items-center justify-center gap-sm">
           {socialLinks.map((link) => (
-            <div class="bg-brand text-light px-sm py-3xs font-display hover:bg-brand-accent-green hover:text-brand transition-colors duration-500">
+            <div class="bg-brand px-sm py-3xs font-display text-light transition-colors duration-500 hover:bg-brand-accent-green hover:text-brand">
               <a
                 href={link.path}
                 target="_blank"

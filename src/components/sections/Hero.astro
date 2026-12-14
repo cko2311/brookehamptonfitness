@@ -3,22 +3,22 @@ import { Image } from "astro:assets";
 import bgImg from "@/assets/photos/main/brooke-hampton-fitness-online-trainer.jpg";
 ---
 
-<section id="top" class="relative w-full h-svh overflow-clip">
-  <div class="bg-img w-full h-svh absolute inset-0 z-0">
-    <div class="z-1 absolute inset-0 w-full h-full bg-dark/30"></div>
+<section id="top" class="relative h-svh w-full overflow-clip">
+  <div class="bg-img absolute inset-0 z-0 h-svh w-full">
+    <div class="absolute inset-0 z-1 h-full w-full bg-dark/30"></div>
     <Image
       src={bgImg}
       alt="brooke hampton fitness online trainer"
       loading="eager"
-      class="w-full h-full object-cover"
+      class="h-full w-full object-cover"
     />
   </div>
-  <div class="w-full px-sm z-10 absolute bottom-sm flex flex-col gap-4 md:flex-row md:justify-between md:items-end">
+  <div class="absolute bottom-sm z-10 flex w-full flex-col gap-4 px-sm md:flex-row md:items-end md:justify-between">
     <div class="space-y-xs">
-      <p class="uppercase font-semibold text-light text-center md:text-left text-sm">
+      <p class="text-center text-sm font-semibold text-light uppercase md:text-left">
         online fitness trainer
       </p>
-      <h1 class="text-light text-center md:text-left">
+      <h1 class="text-center text-light md:text-left">
         brooke hampton fitness
       </h1>
     </div>
